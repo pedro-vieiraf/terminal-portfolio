@@ -1,6 +1,6 @@
 # Pedro Vieira's portfolio
 
-The personal site of a junior Java backend developer, in English and Portuguese. A short terminal-style chat introduces me, and the other pages show how I solved one real problem in each project.
+The personal site of a backend developer, in English and Portuguese. A short terminal-style chat introduces me, and the other pages show how I solved one real problem in each project.
 
 [Visit the site](https://terminal-portfolio-chi-red.vercel.app/)
 

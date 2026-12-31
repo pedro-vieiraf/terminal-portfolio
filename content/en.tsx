@@ -5,8 +5,8 @@ import type { Content } from './types';
 export const en: Content = {
   meta: {
     home: {
-      title: 'Pedro Vieira | Junior Java Backend Developer',
-      description: 'Junior backend developer in Canoas, Brazil. REST APIs with Java, Spring Boot, and PostgreSQL, tested against a real database.',
+      title: 'Pedro Vieira | Backend Developer',
+      description: 'Backend developer in Canoas, Brazil. REST APIs with Java, Spring Boot, and PostgreSQL, tested against a real database.',
     },
     projects: {
       title: 'Projects | Pedro Vieira',
@@ -23,7 +23,7 @@ export const en: Content = {
   },
   ui: { skip: 'Skip to content', theme: 'Switch theme', nav: 'Main', menu: 'Menu', footer: 'built with care, coffee, and curiosity' },
   hero: {
-    role: 'Junior Java backend developer',
+    role: 'Backend Developer',
     facts: 'Canoas, Brazil · open to relocation · intern at SEDUC RS',
     projects: 'See projects',
     resume: 'Resume (PDF)',
@@ -31,7 +31,7 @@ export const en: Content = {
   },
   chat: [
     { prefix: 'system', text: 'pedro has joined the chat' },
-    { prefix: 'pedro', text: 'hey! i build REST APIs with Java, Spring Boot, and PostgreSQL' },
+    { prefix: 'pedro', text: 'hey! i build REST APIs with Java and Spring Boot, and i’ve also worked with Node.js, TypeScript, and Python' },
     {
       prefix: 'pedro',
       text: (
@@ -64,7 +64,7 @@ export const en: Content = {
       prefix: 'pedro',
       text: (
         <>
-          i&apos;m looking for a junior Java backend role. if your team&apos;s hiring, i&apos;d love to hear from you{' → '}
+          i&apos;m looking for a junior backend role. if your team&apos;s hiring, i&apos;d love to hear from you{' → '}
           <Link href="/contact" className={linkClass}>/contact</Link>
         </>
       ),
@@ -168,7 +168,7 @@ export const en: Content = {
   },
   contact: {
     title: 'Contact',
-    intro: 'Want to talk about a Java backend role? Send me an email or a message on LinkedIn.',
+    intro: 'Want to talk about a backend role? Send me an email or a message on LinkedIn.',
     email: 'Email',
     resumesTitle: 'Resume',
   },
