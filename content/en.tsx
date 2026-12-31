@@ -135,9 +135,10 @@ export const en: Content = {
         place: 'SEDUC RS, State Department of Education',
         period: 'May 2026 – present',
         points: [
-          'Find security, validation, and usability problems through code review and testing',
-          'Fix bugs and improve internal systems in JavaScript, Python (FastAPI), Node.js, and PostgreSQL',
-          'Automate manual work with Selenium and Playwright',
+          'Review AI-generated code and fix validation, formatting, and regular expressions in form submissions',
+          'Built the entire light mode of an internal system that uses AI to summarize contracts hundreds of pages long',
+          'Fixed interface bugs in that system and in another one, created to bring contracts together instead of using spreadsheets and 4 websites',
+          'Find security problems through code review and testing, and use Selenium and Playwright in automations',
         ],
       },
       {
