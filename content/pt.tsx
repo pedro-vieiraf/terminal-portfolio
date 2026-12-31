@@ -161,7 +161,7 @@ export const pt: Content = {
     educationTitle: 'Formação',
     education: [
       { name: 'Bacharelado em Ciência da Computação', place: 'UniRitter', period: 'out. 2025 – dez. 2029 (previsão)' },
-      { name: 'Desenvolvimento web full stack, 1.500 horas', place: 'Trybe', period: 'abr. 2023 – mai. 2024' },
+      { name: 'Desenvolvimento web full stack, 1.500 horas', place: 'Trybe', period: 'fev. 2023 – mai. 2024' },
     ],
     languages: 'Português (nativo), inglês (fluente) e mandarim (básico)',
   },
