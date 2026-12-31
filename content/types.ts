@@ -21,7 +21,7 @@ export interface Project {
 
 export interface Content {
   meta: Record<PageKey, { title: string; description: string }>;
-  ui: { skip: string; theme: string; nav: string; footer: string };
+  ui: { skip: string; theme: string; nav: string; menu: string; footer: string };
   hero: { role: string; facts: string; projects: string; resume: string; contact: string };
   chat: Line[];
   projects: { title: string; intro: string; items: Project[] };

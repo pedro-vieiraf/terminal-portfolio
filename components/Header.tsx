@@ -1,6 +1,6 @@
 'use client';
 
-import { Fragment } from 'react';
+import { Fragment, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -24,6 +24,9 @@ function toggleTheme() {
 
 export default function Header() {
   const pathname = usePathname();
+  // Keeping the page where the menu was opened closes it on any navigation.
+  const [menuPage, setMenuPage] = useState<string | null>(null);
+  const open = menuPage === pathname;
   const lang = pathname === '/pt' || pathname.startsWith('/pt/') ? 'pt' : 'en';
   const path = lang === 'pt' ? pathname.slice(3) || '/' : pathname;
   const { ui, projects, experience, contact } = content[lang];
@@ -34,24 +37,41 @@ export default function Header() {
   ];
 
   return (
-    <header lang={lang === 'pt' ? 'pt-BR' : 'en'} className="flex w-full flex-wrap items-center gap-x-6 gap-y-1 py-4 sm:px-6">
+    <header lang={lang === 'pt' ? 'pt-BR' : 'en'} className="flex w-full flex-wrap items-center gap-x-2 py-4 sm:px-6 md:gap-x-6">
       <a href="#content" className="sr-only focus:not-sr-only">{ui.skip}</a>
       <Link href={localPath(lang, '/')} className="text-xl font-bold text-primary">{'>_ pedro'}</Link>
 
-      <nav aria-label={ui.nav} className="order-last flex w-full gap-x-4 text-sm md:order-none md:w-auto md:gap-x-6 md:text-base">
+      <button
+        type="button"
+        onClick={() => setMenuPage(open ? null : pathname)}
+        aria-label={ui.menu}
+        aria-expanded={open}
+        aria-controls="menu"
+        className="order-2 -mr-2 cursor-pointer p-2 md:hidden"
+      >
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="h-6 w-6">
+          <path d={open ? 'M6 6l12 12M18 6L6 18' : 'M4 6h16M4 12h16M4 18h16'} />
+        </svg>
+      </button>
+
+      <nav
+        id="menu"
+        aria-label={ui.nav}
+        className={`${open ? 'flex' : 'hidden'} order-3 mt-2 w-full flex-col border-y border-strong py-2 md:order-none md:mt-0 md:flex md:w-auto md:flex-row md:gap-x-6 md:border-0 md:py-0`}
+      >
         {links.map(([href, label]) => (
           <Link
             key={href}
             href={localPath(lang, href)}
             aria-current={path === href ? 'page' : undefined}
-            className="py-1 underline-offset-4 hover:underline aria-[current=page]:underline"
+            className="py-3 underline-offset-4 md:py-1 hover:underline aria-[current=page]:underline"
           >
             /{label.toLowerCase()}
           </Link>
         ))}
       </nav>
 
-      <div className="ml-auto flex items-center gap-2">
+      <div className="order-1 ml-auto flex items-center gap-2 md:order-none">
         <div className="flex items-center text-sm">
           {languages.map(({ code, short, name, tag }, index) => (
             <Fragment key={code}>
