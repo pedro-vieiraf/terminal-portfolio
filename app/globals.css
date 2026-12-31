@@ -100,6 +100,13 @@ body {
   font-family: monospace;
 }
 
+/* Monospace letters are wide, so 16px looks large on a phone. */
+@media (width < 40rem) {
+  body {
+    font-size: 15px;
+  }
+}
+
 :focus-visible {
   outline: 2px solid var(--secondary);
   outline-offset: 3px;
