@@ -19,6 +19,7 @@ export default function TerminalLine({ prefix, text }: TerminalLineProps) {
 
       {isMultiline ? (
         <pre
+          aria-hidden="true"
           className={`
             ${textColor}
             whitespace-pre
@@ -32,7 +33,7 @@ export default function TerminalLine({ prefix, text }: TerminalLineProps) {
           className={`
             ${textColor}
             min-w-0 whitespace-normal
-            wrap-break-words
+            wrap-break-word
           `}
         >
           {text}
