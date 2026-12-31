@@ -31,7 +31,15 @@ export const en: Content = {
   },
   chat: [
     { prefix: 'system', text: 'pedro has joined the chat' },
-    { prefix: 'pedro', text: 'hey! i build REST APIs with Java and Spring Boot, and i’ve also worked with Node.js, TypeScript, and Python' },
+    {
+      prefix: 'pedro',
+      text: (
+        <>
+          hey! i build REST APIs with Java and Spring Boot, and i’ve also worked with Node.js, TypeScript, and Python{' → '}
+          <Link href="/experience#skills" className={linkClass}>/skills</Link>
+        </>
+      ),
+    },
     {
       prefix: 'pedro',
       text: (
@@ -152,7 +160,7 @@ export const en: Content = {
         ],
       },
     ],
-    skillsTitle: 'What I use, and where',
+    skillsTitle: 'Skills: what I use, and where',
     skills: [
       { where: 'My Java projects', items: 'Java 21, Spring Boot, Spring Data JPA, Spring Security, PostgreSQL, JUnit 5, Testcontainers, Maven, Docker, GitHub Actions' },
       { where: 'At SEDUC RS', items: 'JavaScript, Python, FastAPI, Node.js, PostgreSQL, Selenium, Playwright' },
@@ -163,6 +171,7 @@ export const en: Content = {
     education: [
       { name: 'Computer Science, bachelor’s degree', place: 'UniRitter', period: 'Oct 2025 – Dec 2029 (expected)' },
       { name: 'Full stack web development, 1,500 hours', place: 'Trybe', period: 'Feb 2023 – May 2024' },
+      { name: 'Certification in Python', place: 'Trybe', period: 'May 2024' },
     ],
     languages: 'Portuguese (native), English (fluent), and Mandarin (basic)',
   },

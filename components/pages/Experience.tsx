@@ -36,7 +36,7 @@ export default function Experience({ lang }: { lang: Lang }) {
         <h2 className="text-xl font-bold text-primary">{text.educationTitle}</h2>
         <ul className="mt-4 flex flex-col gap-4">
           {text.education.map((item) => (
-            <li key={item.place}>
+            <li key={item.name}>
               <p className="font-bold">{item.name}</p>
               <p>{item.place}</p>
               <p className="text-sm text-muted">{item.period}</p>
