@@ -1,14 +1,45 @@
-# Pedro Vieira's Java Backend Portfolio
+# Pedro Vieira's portfolio
 
-A terminal-style portfolio focused on Java backend development with Spring Boot and PostgreSQL. The site uses a scripted conversation to introduce my work, technical skills, and contact information.
+The personal site of a junior Java backend developer, in English and Portuguese. A short terminal-style chat introduces me, and the other pages show how I solved one real problem in each project.
 
-[Visit the portfolio on Vercel](https://terminal-portfolio-chi-red.vercel.app/)
+[Visit the site](https://terminal-portfolio-chi-red.vercel.app/)
 
-## Featured projects
+![Home page with name, role, links, and a short chat](docs/home.png)
 
-- [Finora](https://github.com/pedro-vieiraf/finora) is a personal finance app that tracks accounts, transactions, and credit card bills and syncs Open Finance data through Pluggy.
-- **Appointment System** is a REST API for managing appointments and sending email reminders.
+## Pages
 
-## Site stack
+| Page | Content |
+| --- | --- |
+| `/` | Who I am, what I am looking for, and a short chat |
+| `/projects` | [Appointment System](https://github.com/pedro-vieiraf/appointment-system) and [Finora](https://github.com/pedro-vieiraf/finora): problem, decision, result, and limits |
+| `/experience` | Work, skills by where I used them, and education |
+| `/contact` | Email, LinkedIn, GitHub, and resumes |
 
-The portfolio uses Next.js (App Router), React, TypeScript, Tailwind CSS, and SVG artwork. It supports dark and light themes. Page copy lives in `content/`, and project, skill, and contact data live in `app/data/`.
+The Portuguese version lives under `/pt`.
+
+## Run it
+
+You need Node.js 24.
+
+```bash
+npm ci
+npm run dev
+```
+
+Before opening a pull request, run the same checks as CI:
+
+```bash
+npm run lint
+npm run build
+npm test
+```
+
+`npm test` starts the production build and checks every page, title, and internal link.
+
+## Edit the content
+
+The text lives in `content/en.tsx` and `content/pt.tsx`. Both follow the type in `content/types.ts`, so the build fails if one language misses a section. Links to code and resumes are in `content/links.ts`.
+
+Work goes from a feature branch to `develop`, then to `main`, which Vercel deploys.
+
+Built with Next.js, React, TypeScript, and Tailwind CSS.
