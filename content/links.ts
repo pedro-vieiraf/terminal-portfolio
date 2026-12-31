@@ -18,7 +18,7 @@ const finoraAt = `${finora}/blob/0e9ca21271ac937bd417d343e0173c18dfa7bae1`;
 
 export const code = {
   appointments,
-  appointmentsConstraint: `${appointmentsAt}/src/main/resources/appointment-slot-constraints.sql#L10-L22`,
+  appointmentsConstraint: `${appointmentsAt}/src/main/resources/appointment-slot-constraints.sql#L10-L21`,
   appointmentsTest: `${appointmentsAt}/src/test/java/com/pedrovieira/appointmentsystem/AppointmentFlowIntegrationTest.java#L692`,
   finora,
   finoraConstraint: `${finoraAt}/backend/src/main/resources/schema.sql#L144-L149`,
