@@ -135,9 +135,10 @@ export const pt: Content = {
         place: 'SEDUC RS, Secretaria da Educação',
         period: 'mai. 2026 – presente',
         points: [
-          'Encontro problemas de segurança, validação e usabilidade em revisões de código e testes',
-          'Corrijo bugs e melhoro sistemas internos em JavaScript, Python (FastAPI), Node.js e PostgreSQL',
-          'Automatizo trabalho manual com Selenium e Playwright',
+          'Reviso código gerado com IA e corrijo validação, formato e expressões regulares no envio de campos',
+          'Criei todo o modo claro de um sistema interno que usa IA para resumir contratos de centenas de páginas',
+          'Corrigi bugs de interface nesse sistema e em outro, criado para reunir contratos no lugar de planilhas e da consulta a 4 sites',
+          'Encontro problemas de segurança em revisões de código e testes, e uso Selenium e Playwright em automações',
         ],
       },
       {
