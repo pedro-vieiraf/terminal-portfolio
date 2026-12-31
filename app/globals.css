@@ -14,11 +14,11 @@ html {
 
   --muted: #a1a1aa;
   --border: rgba(255, 255, 255, 0.1);
-  --border-strong: color-mix(in srgb, var(--fg) 40%);
+  --border-strong: color-mix(in srgb, var(--fg) 40%, var(--bg));
 }
 
-html .project-image {
-  content: url("/icons/projects/terminal.svg");
+html .light-only {
+  display: none;
 }
 
 /* ========================
@@ -29,16 +29,20 @@ html.theme-latte {
   --bg: #eff1f5;
   --fg: #4c4f69;
 
-  --primary: #ff8db0;
+  --primary: #c2255c;
   --secondary: #4057b5;
 
   --muted: #5c5f77;
   --border: #dce0e8;
-  --border-strong: color-mix(in srgb, var(--fg) 40%);
+  --border-strong: color-mix(in srgb, var(--fg) 40%, var(--bg));
 }
 
-html.theme-latte .project-image {
-  content: url("/icons/projects/terminal-black.svg");
+html.theme-latte .light-only {
+  display: block;
+}
+
+html.theme-latte .dark-only {
+  display: none;
 }
 
 /* ========================
@@ -96,7 +100,7 @@ body {
   font-family: monospace;
 }
 
-header,
-footer {
-  font-family: monospace;
+:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 3px;
 }

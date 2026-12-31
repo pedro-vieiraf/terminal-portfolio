@@ -1,48 +1,79 @@
 'use client';
 
+import { Fragment } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useTheme } from '../app/context/ThemeContext';
-
+import { usePathname } from 'next/navigation';
+import { content, localPath } from '@/content';
 import darkIcon from '@/public/icons/theme/lamp-dark-mode.svg';
 import lightIcon from '@/public/icons/theme/lamp-light-mode.svg';
 
+const languages = [
+  { code: 'pt', short: 'PT', name: 'Português', tag: 'pt-BR' },
+  { code: 'en', short: 'EN', name: 'English', tag: 'en' },
+] as const;
+
+function toggleTheme() {
+  const light = document.documentElement.classList.toggle('theme-latte');
+  try {
+    localStorage.setItem('theme', light ? 'light' : 'dark');
+  } catch {
+    // Storage can be blocked; the theme still changes for this visit.
+  }
+}
+
 export default function Header() {
-  const { theme, toggleTheme } = useTheme();
+  const pathname = usePathname();
+  const lang = pathname === '/pt' || pathname.startsWith('/pt/') ? 'pt' : 'en';
+  const path = lang === 'pt' ? pathname.slice(3) || '/' : pathname;
+  const { ui, projects, experience, contact } = content[lang];
+  const links = [
+    ['/projects', projects.title],
+    ['/experience', experience.title],
+    ['/contact', contact.title],
+  ];
 
   return (
-    <header className="w-full flex justify-between items-center py-4 sm:px-6 bg-terminal text-foreground">
-      <div className="flex items-center gap-3 sm:gap-6">
-        <Link href="/" className="text-xl font-bold text-primary">
-          <span className="hidden md:inline">{'>_ pedro'}</span>
-          <span className="md:hidden">{'>_'}</span>
-        </Link>
+    <header lang={lang === 'pt' ? 'pt-BR' : 'en'} className="flex w-full flex-wrap items-center gap-x-6 gap-y-1 py-4 sm:px-6">
+      <a href="#content" className="sr-only focus:not-sr-only">{ui.skip}</a>
+      <Link href={localPath(lang, '/')} className="text-xl font-bold text-primary">{'>_ pedro'}</Link>
 
-        <nav className="flex flex-wrap gap-x-3 gap-y-2 sm:gap-x-4 md:gap-x-6 text-sm md:text-base">
-          <Link href="/skills" className="hover:underline hover:underline-offset-2">
-            /skills
+      <nav aria-label={ui.nav} className="order-last flex w-full gap-x-4 text-sm md:order-none md:w-auto md:gap-x-6 md:text-base">
+        {links.map(([href, label]) => (
+          <Link
+            key={href}
+            href={localPath(lang, href)}
+            aria-current={path === href ? 'page' : undefined}
+            className="py-1 underline-offset-4 hover:underline aria-[current=page]:underline"
+          >
+            /{label.toLowerCase()}
           </Link>
-          <Link href="/projects" className="hover:underline hover:underline-offset-2">
-            /projects
-          </Link>
-          <Link href="/contact" className="hover:underline hover:underline-offset-2">
-            /contact
-          </Link>
-        </nav>
+        ))}
+      </nav>
+
+      <div className="ml-auto flex items-center gap-2">
+        <div className="flex items-center text-sm">
+          {languages.map(({ code, short, name, tag }, index) => (
+            <Fragment key={code}>
+              {index > 0 && <span aria-hidden="true" className="text-muted">/</span>}
+              <Link
+                href={localPath(code, path)}
+                hrefLang={tag}
+                lang={tag}
+                aria-label={`${short}, ${name}`}
+                aria-current={code === lang ? 'true' : undefined}
+                className={`p-2 hover:underline ${code === lang ? 'font-bold' : 'text-muted'}`}
+              >
+                {short}
+              </Link>
+            </Fragment>
+          ))}
+        </div>
+        <button type="button" onClick={toggleTheme} aria-label={ui.theme} className="cursor-pointer p-2">
+          <Image src={darkIcon} alt="" className="dark-only h-5 w-5" />
+          <Image src={lightIcon} alt="" className="light-only h-5 w-5" />
+        </button>
       </div>
-
-      <button
-        onClick={toggleTheme}
-        className="shrink-0 p-2 cursor-pointer"
-        aria-label="Toggle theme"
-      >
-        <Image
-          src={theme === 'dark' ? darkIcon : lightIcon}
-          alt={theme === 'dark' ? 'Dark Mode' : 'Light Mode'}
-          className="w-5 h-5"
-          priority
-        />
-      </button>
     </header>
   );
 }
