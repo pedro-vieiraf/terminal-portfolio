@@ -5,8 +5,8 @@ import type { Content } from './types';
 export const pt: Content = {
   meta: {
     home: {
-      title: 'Pedro Vieira | Desenvolvedor Back-end Java Júnior',
-      description: 'Desenvolvedor back-end júnior em Canoas, RS. APIs REST com Java, Spring Boot e PostgreSQL, testadas com banco de dados real.',
+      title: 'Pedro Vieira | Desenvolvedor Back-end',
+      description: 'Desenvolvedor back-end em Canoas, RS. APIs REST com Java, Spring Boot e PostgreSQL, testadas com banco de dados real.',
     },
     projects: {
       title: 'Projetos | Pedro Vieira',
@@ -23,7 +23,7 @@ export const pt: Content = {
   },
   ui: { skip: 'Ir para o conteúdo', theme: 'Trocar tema', nav: 'Principal', menu: 'Menu', footer: 'feito com cuidado, café e curiosidade' },
   hero: {
-    role: 'Desenvolvedor back-end Java júnior',
+    role: 'Desenvolvedor Back-end',
     facts: 'Canoas, RS · disponível para mudança · estagiário na SEDUC RS',
     projects: 'Ver projetos',
     resume: 'Currículo (PDF)',
@@ -31,7 +31,7 @@ export const pt: Content = {
   },
   chat: [
     { prefix: 'system', text: 'pedro entrou no chat' },
-    { prefix: 'pedro', text: 'oi! eu crio APIs REST com Java, Spring Boot e PostgreSQL' },
+    { prefix: 'pedro', text: 'oi! eu crio APIs REST com Java e Spring Boot, e também já trabalhei com Node.js, TypeScript e Python' },
     {
       prefix: 'pedro',
       text: (
@@ -64,7 +64,7 @@ export const pt: Content = {
       prefix: 'pedro',
       text: (
         <>
-          procuro uma vaga júnior de back-end em Java. se o seu time está contratando, vou gostar de conversar{' → '}
+          procuro uma vaga júnior de back-end. se o seu time está contratando, vou gostar de conversar{' → '}
           <Link href="/pt/contact" className={linkClass}>/contato</Link>
         </>
       ),
@@ -168,7 +168,7 @@ export const pt: Content = {
   },
   contact: {
     title: 'Contato',
-    intro: 'Quer conversar sobre uma vaga de back-end em Java? Mande um e-mail ou uma mensagem no LinkedIn.',
+    intro: 'Quer conversar sobre uma vaga de back-end? Mande um e-mail ou uma mensagem no LinkedIn.',
     email: 'E-mail',
     resumesTitle: 'Currículo',
   },
