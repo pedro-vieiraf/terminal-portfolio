@@ -21,7 +21,7 @@ export const en: Content = {
       description: 'Email, LinkedIn, GitHub, and resume of Pedro Vieira.',
     },
   },
-  ui: { skip: 'Skip to content', theme: 'Switch theme', nav: 'Main', footer: 'built with care, coffee, and curiosity' },
+  ui: { skip: 'Skip to content', theme: 'Switch theme', nav: 'Main', menu: 'Menu', footer: 'built with care, coffee, and curiosity' },
   hero: {
     role: 'Junior Java backend developer',
     facts: 'Canoas, Brazil · open to relocation · intern at SEDUC RS',

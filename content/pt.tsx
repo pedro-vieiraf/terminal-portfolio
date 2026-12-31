@@ -21,7 +21,7 @@ export const pt: Content = {
       description: 'E-mail, LinkedIn, GitHub e currículo de Pedro Vieira.',
     },
   },
-  ui: { skip: 'Ir para o conteúdo', theme: 'Trocar tema', nav: 'Principal', footer: 'feito com cuidado, café e curiosidade' },
+  ui: { skip: 'Ir para o conteúdo', theme: 'Trocar tema', nav: 'Principal', menu: 'Menu', footer: 'feito com cuidado, café e curiosidade' },
   hero: {
     role: 'Desenvolvedor back-end Java júnior',
     facts: 'Canoas, RS · disponível para mudança · estagiário na SEDUC RS',
