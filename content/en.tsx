@@ -161,7 +161,7 @@ export const en: Content = {
     educationTitle: 'Education',
     education: [
       { name: 'Computer Science, bachelor’s degree', place: 'UniRitter', period: 'Oct 2025 – Dec 2029 (expected)' },
-      { name: 'Full stack web development, 1,500 hours', place: 'Trybe', period: 'Apr 2023 – May 2024' },
+      { name: 'Full stack web development, 1,500 hours', place: 'Trybe', period: 'Feb 2023 – May 2024' },
     ],
     languages: 'Portuguese (native), English (fluent), and Mandarin (basic)',
   },
