@@ -72,7 +72,7 @@ export const en: Content = {
       prefix: 'pedro',
       text: (
         <>
-          i&apos;m looking for a junior backend role. if your team&apos;s hiring, i&apos;d love to hear from you{' → '}
+          i&apos;m looking for a backend role. if your team&apos;s hiring, i&apos;d love to hear from you{' → '}
           <Link href="/contact" className={linkClass}>/contact</Link>
         </>
       ),
