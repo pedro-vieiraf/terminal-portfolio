@@ -72,7 +72,7 @@ export const pt: Content = {
       prefix: 'pedro',
       text: (
         <>
-          procuro uma vaga júnior de back-end. se o seu time está contratando, vou gostar de conversar{' → '}
+          procuro uma vaga de back-end. se o seu time está contratando, vou gostar de conversar{' → '}
           <Link href="/pt/contact" className={linkClass}>/contato</Link>
         </>
       ),
